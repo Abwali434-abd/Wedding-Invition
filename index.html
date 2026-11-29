@@ -11,7 +11,6 @@
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-
 :root{
 --gold:#d4af62;
 --gold-light:#f4dfaa;
@@ -58,7 +57,6 @@ z-index:3;
 
 .left{left:0}
 .right{right:0}
-
 #intro.open .left{transform:translateX(-105%)}
 #intro.open .right{transform:translateX(105%)}
 
@@ -68,7 +66,6 @@ z-index:5;
 padding:15px;
 transition:opacity .7s;
 }
-
 #intro.open .intro-content{opacity:0}
 
 .intro-title{
@@ -471,6 +468,7 @@ transition-duration:.01ms!important;
 <div class="script">Fatima Sajjad</div>
 
 <div class="goldline"></div>
+
 <p>Request the pleasure of your company<br>as we begin our forever.</p>
 <p class="urdu">آپ کی شرکت ہمارے لیے باعثِ مسرت ہوگی</p>
 <div class="eyebrow">Lahore · December 2026</div>
@@ -578,6 +576,7 @@ let opened=false;
 let paused=false;
 let index=0;
 let timer=null;
+let musicWanted=false;
 
 /* SHOW VISIBLE CONTENT */
 function showVisible(){
@@ -593,6 +592,47 @@ function stopMovie(){
 clearTimeout(timer);
 timer=null;
 }
+
+/* STOP MUSIC */
+function stopMusic(){
+if(!weddingMusic.paused){
+weddingMusic.pause();
+}
+}
+
+/* PLAY MUSIC */
+function playMusic(){
+if(!opened || !musicWanted)return;
+
+weddingMusic.play().then(()=>{
+musicToggle.textContent='♫ Music On';
+}).catch(()=>{
+musicToggle.textContent='♫ Tap to Play';
+});
+}
+
+/* PAUSE MUSIC WHEN WEBSITE GOES TO BACKGROUND
+   RESTART MUSIC WHEN WEBSITE BECOMES VISIBLE */
+document.addEventListener('visibilitychange',()=>{
+if(document.hidden){
+stopMusic();
+}else{
+playMusic();
+}
+});
+
+/* ALSO HANDLE IPHONE PAGE RESTORE */
+window.addEventListener('pageshow',()=>{
+if(!document.hidden){
+playMusic();
+}
+});
+
+/* STOP MUSIC WHEN LEAVING PAGE */
+window.addEventListener('pagehide',()=>{
+stopMusic();
+stopMovie();
+});
 
 /* PLAY MOVIE */
 function playMovie(){
@@ -616,14 +656,10 @@ ribbon.addEventListener('click',()=>{
 if(opened)return;
 
 opened=true;
-
+musicWanted=true;
 weddingMusic.volume=.65;
 
-weddingMusic.play().then(()=>{
-musicToggle.textContent='♫ Music On';
-}).catch(()=>{
-musicToggle.textContent='♫ Play Music';
-});
+playMusic();
 
 intro.classList.add('open');
 
@@ -661,13 +697,11 @@ playMovie();
 /* MUSIC ON / OFF */
 musicToggle.addEventListener('click',()=>{
 if(weddingMusic.paused){
-weddingMusic.play().then(()=>{
-musicToggle.textContent='♫ Music On';
-}).catch(()=>{
-musicToggle.textContent='♫ Tap to Play';
-});
+musicWanted=true;
+playMusic();
 }else{
-weddingMusic.pause();
+musicWanted=false;
+stopMusic();
 musicToggle.textContent='♫ Music Off';
 }
 });
@@ -683,7 +717,11 @@ musicToggle.textContent='♫ Music On';
 });
 
 weddingMusic.addEventListener('pause',()=>{
+if(musicWanted){
+musicToggle.textContent='♫ Tap to Play';
+}else{
 musicToggle.textContent='♫ Music Off';
+}
 });
 
 /* SCROLL ANIMATION */
