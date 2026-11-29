@@ -11,6 +11,7 @@
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+
 :root{
 --gold:#d4af62;
 --gold-light:#f4dfaa;
@@ -20,96 +21,185 @@ html{scroll-behavior:smooth}
 --ivory:#f8f0de;
 --white:#fff9ec;
 }
+
 body{
-margin:0;background:var(--green-deep);
+margin:0;
+background:var(--green-deep);
 color:var(--white);
 font-family:'Cormorant Garamond',serif;
-text-align:center;overflow-x:hidden;
+text-align:center;
+overflow-x:hidden;
 }
+
+/* OPENING SCREEN */
 #intro{
-position:fixed;inset:0;z-index:100;
-display:flex;align-items:center;justify-content:center;
+position:fixed;
+inset:0;
+z-index:100;
+display:flex;
+align-items:center;
+justify-content:center;
 background:radial-gradient(ellipse at center,#0b4937,#021c15 75%);
-overflow:hidden;color:var(--white);
+overflow:hidden;
+color:var(--white);
 }
+
 .curtain{
-position:absolute;top:0;width:51%;height:100%;
+position:absolute;
+top:0;
+width:51%;
+height:100%;
 background:repeating-linear-gradient(90deg,#01170f 0 12px,#0a4835 13px 28px,#06402f 29px 42px);
 border:1px solid #d4af6255;
 box-shadow:inset 0 0 60px #0007;
 transition:transform 2.5s cubic-bezier(.7,0,.2,1);
 z-index:3;
 }
-.left{left:0}.right{right:0}
+
+.left{left:0}
+.right{right:0}
+
 #intro.open .left{transform:translateX(-105%)}
 #intro.open .right{transform:translateX(105%)}
+
 .intro-content{
-position:relative;z-index:5;padding:15px;
+position:relative;
+z-index:5;
+padding:15px;
 transition:opacity .7s;
 }
+
 #intro.open .intro-content{opacity:0}
+
 .intro-title{
-font-family:Marcellus,serif;letter-spacing:4px;
-color:var(--gold-light);font-size:clamp(20px,4vw,36px);
+font-family:Marcellus,serif;
+letter-spacing:4px;
+color:var(--gold-light);
+font-size:clamp(20px,4vw,36px);
 }
+
 .welcome{
 font:clamp(36px,7vw,65px) 'Great Vibes',cursive;
-margin:12px 0;color:var(--gold-light);
+margin:12px 0;
+color:var(--gold-light);
 }
+
 .hint{
-font-family:Marcellus,serif;letter-spacing:3px;
-font-size:11px;color:var(--gold);
+font-family:Marcellus,serif;
+letter-spacing:3px;
+font-size:11px;
+color:var(--gold);
 }
+
+/* GOLD RIBBON */
 #ribbon{
-width:150px;height:130px;position:relative;
-display:block;margin:15px auto;background:none;
-border:0;cursor:pointer;filter:drop-shadow(0 5px 8px #0007);
+width:150px;
+height:130px;
+position:relative;
+display:block;
+margin:15px auto;
+background:none;
+border:0;
+cursor:pointer;
+filter:drop-shadow(0 5px 8px #0007);
 }
+
 .loop{
-position:absolute;top:22px;width:65px;height:48px;
+position:absolute;
+top:22px;
+width:65px;
+height:48px;
 border:8px solid var(--gold);
 background:linear-gradient(135deg,#fff1bb,#a77a2c);
 }
-.loop.one{left:10px;transform:rotate(28deg);border-radius:70% 20% 70% 20%}
-.loop.two{right:10px;transform:rotate(-28deg);border-radius:20% 70% 20% 70%}
-.knot{
-position:absolute;left:64px;top:35px;width:27px;height:27px;
-background:linear-gradient(135deg,#fff1bb,#b18131);
-transform:rotate(45deg);z-index:2;border-radius:4px;
+
+.loop.one{
+left:10px;
+transform:rotate(28deg);
+border-radius:70% 20% 70% 20%;
 }
+
+.loop.two{
+right:10px;
+transform:rotate(-28deg);
+border-radius:20% 70% 20% 70%;
+}
+
+.knot{
+position:absolute;
+left:64px;
+top:35px;
+width:27px;
+height:27px;
+background:linear-gradient(135deg,#fff1bb,#b18131);
+transform:rotate(45deg);
+z-index:2;
+border-radius:4px;
+}
+
 .tail{
-position:absolute;top:54px;width:29px;height:70px;
+position:absolute;
+top:54px;
+width:29px;
+height:70px;
 background:linear-gradient(90deg,#a77a2c,#f7dda0,#b18131);
 clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);
 }
+
 .tail.one{left:43px;transform:rotate(8deg)}
 .tail.two{right:42px;transform:rotate(-8deg)}
-#intro.open #ribbon{animation:untie .8s forwards}
+
+#intro.open #ribbon{
+animation:untie .8s forwards;
+}
+
 @keyframes untie{
 40%{transform:scale(1.15) rotate(10deg)}
 100%{transform:scale(.2) rotate(35deg);opacity:0}
 }
+
 #intro.gone{
-opacity:0;visibility:hidden;
+opacity:0;
+visibility:hidden;
 transition:opacity 1.5s,visibility 1.5s;
 }
-main{opacity:0;transition:opacity 1.5s}
+
+main{
+opacity:0;
+transition:opacity 1.5s;
+}
+
 main.show{opacity:1}
+
+/* SCENES */
 .scene{
-min-height:100vh;min-height:100svh;
-display:flex;align-items:center;justify-content:center;
-padding:65px 20px;position:relative;overflow:hidden;
+min-height:100vh;
+min-height:100svh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:65px 20px;
+position:relative;
+overflow:hidden;
 background:radial-gradient(ellipse at center,#0b4937,#031f18 72%);
 border-bottom:1px solid #d4af6233;
 }
+
 .scene::before{
-content:"✦";position:absolute;top:25px;
-color:var(--gold);font-size:22px;
+content:"✦";
+position:absolute;
+top:25px;
+color:var(--gold);
+font-size:22px;
 }
+
+/* COUPLE INTRO */
 #couple-intro{
 background:linear-gradient(145deg,#fff9ec,#eee0c4);
-border-bottom:1px solid var(--gold);color:#183e30;
+border-bottom:1px solid var(--gold);
+color:#183e30;
 }
+
 #couple-intro::before{color:#9c7838}
 #couple-intro .script{color:#174b37;text-shadow:none}
 #couple-intro .amp{color:#9c7838}
@@ -117,99 +207,197 @@ border-bottom:1px solid var(--gold);color:#183e30;
 #couple-intro .urdu{color:#174b37}
 #couple-intro .goldline{background:var(--gold)}
 #couple-intro p:not(.urdu){color:#183e30}
+
 .inner{
-max-width:800px;width:100%;opacity:0;
+max-width:800px;
+width:100%;
+opacity:0;
 transform:translateY(30px);
 transition:opacity 1.2s,transform 1.2s;
 }
-.inner.visible{opacity:1;transform:translateY(0)}
+
+.inner.visible{
+opacity:1;
+transform:translateY(0);
+}
+
 .script{
 font:clamp(52px,10vw,95px) 'Great Vibes',cursive;
-color:var(--gold-light);margin:10px 0;text-shadow:0 2px 18px #0005;
+color:var(--gold-light);
+margin:10px 0;
+text-shadow:0 2px 18px #0005;
 }
-.amp{font:clamp(40px,7vw,55px) 'Great Vibes',cursive;color:var(--gold)}
+
+.amp{
+font:clamp(40px,7vw,55px) 'Great Vibes',cursive;
+color:var(--gold);
+}
+
 .eyebrow{
-font:12px Marcellus,serif;letter-spacing:4px;
-text-transform:uppercase;color:var(--gold-light);
+font:12px Marcellus,serif;
+letter-spacing:4px;
+text-transform:uppercase;
+color:var(--gold-light);
 }
-p{font-size:22px;line-height:1.5}
+
+p{
+font-size:22px;
+line-height:1.5;
+}
+
 .urdu{
 font:18px/2.4 'Noto Nastaliq Urdu',serif;
-direction:rtl;color:var(--gold-light);
+direction:rtl;
+color:var(--gold-light);
 }
+
 .goldline{
-height:1px;width:130px;margin:25px auto;background:var(--gold);
+height:1px;
+width:130px;
+margin:25px auto;
+background:var(--gold);
 }
+
 .dark{
 background:radial-gradient(ellipse at center,#08432f,#01170f 85%);
 color:var(--white);
 }
+
 .dark .eyebrow,.dark h2{color:var(--gold-light)}
+
 h2{
 font:clamp(48px,8vw,75px) 'Great Vibes',cursive;
-color:var(--gold-light);margin:15px 0;
+color:var(--gold-light);
+margin:15px 0;
 }
+
+/* COUNTDOWN */
 .countdown{
-display:flex;gap:12px;justify-content:center;
-flex-wrap:wrap;margin:30px 0;
+display:flex;
+gap:12px;
+justify-content:center;
+flex-wrap:wrap;
+margin:30px 0;
 }
+
 .time{
-border:1px solid var(--gold);background:#011b14aa;
-padding:16px;min-width:85px;
+border:1px solid var(--gold);
+background:#011b14aa;
+padding:16px;
+min-width:85px;
 box-shadow:inset 0 0 20px #d4af6209;
 }
+
 .time b{
-display:block;font:32px Marcellus,serif;color:var(--gold-light);
+display:block;
+font:32px Marcellus,serif;
+color:var(--gold-light);
 }
-.time span{font-size:11px;letter-spacing:2px;color:var(--white)}
+
+.time span{
+font-size:11px;
+letter-spacing:2px;
+color:var(--white);
+}
+
+/* EVENT CARDS */
 .event-card{
-max-width:760px;width:100%;padding:40px 25px;
-border:1px solid var(--gold);outline:1px solid #d4af6255;
+max-width:760px;
+width:100%;
+padding:40px 25px;
+border:1px solid var(--gold);
+outline:1px solid #d4af6255;
 outline-offset:-9px;
 background:linear-gradient(145deg,#fff9ec,#eee0c4);
-color:#183e30;box-shadow:0 20px 60px #0004;
+color:#183e30;
+box-shadow:0 20px 60px #0004;
 }
+
 .event-card .eyebrow{color:#755a28}
 .event-card h2{color:#174b37}
+
 .date{
-color:#9c7838;font:15px Marcellus,serif;
-letter-spacing:2px;line-height:1.8;
+color:#9c7838;
+font:15px Marcellus,serif;
+letter-spacing:2px;
+line-height:1.8;
 }
-.venue{font-weight:600;color:var(--green)}
+
+.venue{
+font-weight:600;
+color:var(--green);
+}
+
 .event-card .urdu{color:#174b37}
+
 .map{
-display:inline-block;padding:12px 20px;margin:12px;
-border:1px solid var(--gold);background:var(--green);
-color:var(--ivory);text-decoration:none;
-font:12px Marcellus,serif;letter-spacing:1px;transition:.3s;
+display:inline-block;
+padding:12px 20px;
+margin:12px;
+border:1px solid var(--gold);
+background:var(--green);
+color:var(--ivory);
+text-decoration:none;
+font:12px Marcellus,serif;
+letter-spacing:1px;
+transition:.3s;
 }
-.map:hover{background:#01170f;color:var(--gold-light)}
+
+.map:hover{
+background:#01170f;
+color:var(--gold-light);
+}
+
+/* DOVES */
 .dove{
-position:fixed;left:-50px;z-index:20;pointer-events:none;
-font-size:30px;animation:fly 18s linear infinite;
+position:fixed;
+left:-50px;
+z-index:20;
+pointer-events:none;
+font-size:30px;
+animation:fly 18s linear infinite;
 filter:drop-shadow(0 3px 5px #0004);
 }
+
 .dove:nth-child(2){top:20%;animation-delay:2s}
 .dove:nth-child(3){top:55%;animation-delay:8s}
 .dove:nth-child(4){top:75%;animation-delay:13s}
+
 @keyframes fly{
 0%{transform:translateX(-5vw) translateY(0)}
 50%{transform:translateX(55vw) translateY(-35px)}
 100%{transform:translateX(110vw) translateY(10px)}
 }
+
+/* FLOATING CONTROLS */
 .controls{
-position:fixed;bottom:12px;right:12px;z-index:50;
-display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;
+position:fixed;
+bottom:12px;
+right:12px;
+z-index:50;
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+justify-content:flex-end;
 }
+
 .controls button{
-padding:10px 14px;border-radius:25px;
-border:1px solid var(--gold);background:#043a2a;
-color:var(--gold-light);cursor:pointer;
-font-family:Marcellus,serif;font-size:12px;
+padding:10px 14px;
+border-radius:25px;
+border:1px solid var(--gold);
+background:#043a2a;
+color:var(--gold-light);
+cursor:pointer;
+font-family:Marcellus,serif;
+font-size:12px;
 box-shadow:0 3px 15px #0004;
 }
+
 .controls button:hover{background:#0b543d}
+
 [hidden]{display:none!important}
+
+/* MOBILE */
 @media(max-width:600px){
 .scene{padding:50px 15px}
 .script{font-size:clamp(48px,12vw,72px)}
@@ -226,6 +414,7 @@ p{font-size:19px}
 .urdu{font-size:16px}
 #ribbon{transform:scale(.9);margin:5px auto}
 }
+
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *,*::before,*::after{
@@ -240,7 +429,7 @@ transition-duration:.01ms!important;
 
 <!-- ALFAAZ INSTRUMENTAL MUSIC -->
 <audio id="weddingMusic" loop preload="auto">
-<source src="alfaaz-instrumental.mp3" type="audio/mpeg">
+<source src="Alfaaz - Instrumental - Hamza Malik x Zain Zohaib - Karaoke - Lyrics - MRKS Studio.mp3" type="audio/mpeg">
 </audio>
 
 <!-- OPENING SCREEN -->
@@ -317,7 +506,7 @@ transition-duration:.01ms!important;
 <p class="venue">Cesperd Farmhouse</p>
 <p>Lahore, Pakistan</p>
 <p class="urdu">نکاح اور مہندی کی پُرمسرت تقریب</p>
-<a class="map" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Cesperd+Farmhouse+Lahore">OPEN IN GOOGLE MAPS ↗</a>
+<a class="map" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Cesperd+Farmhouse+Lahore">OPEN IN GOOGLE MAPS ↗️</a>
 </div>
 </section>
 
@@ -332,7 +521,7 @@ transition-duration:.01ms!important;
 <p class="venue">The Ball Room</p>
 <p>Raiwind Hall No. 2, Lahore, Pakistan</p>
 <p class="urdu">بارات کی تقریب میں شرکت کی دعوت</p>
-<a class="map" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=The+Ball+Room+Raiwind+Hall+No+2+Lahore">OPEN IN GOOGLE MAPS ↗</a>
+<a class="map" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=The+Ball+Room+Raiwind+Hall+No+2+Lahore">OPEN IN GOOGLE MAPS ↗️</a>
 </div>
 </section>
 
@@ -347,7 +536,7 @@ transition-duration:.01ms!important;
 <p class="venue">The Ball Room</p>
 <p>Raiwind Hall No. 1, Lahore, Pakistan</p>
 <p class="urdu">ولیمہ کی پُروقار تقریب</p>
-<a class="map" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=The+Ball+Room+Raiwind+Hall+No+1+Lahore">OPEN IN GOOGLE MAPS ↗</a>
+<a class="map" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=The+Ball+Room+Raiwind+Hall+No+1+Lahore">OPEN IN GOOGLE MAPS ↗️</a>
 </div>
 </section>
 
@@ -390,6 +579,7 @@ let paused=false;
 let index=0;
 let timer=null;
 
+/* SHOW VISIBLE CONTENT */
 function showVisible(){
 document.querySelectorAll('.inner').forEach(el=>{
 if(el.getBoundingClientRect().top<window.innerHeight*.9){
@@ -398,13 +588,16 @@ el.classList.add('visible');
 });
 }
 
+/* STOP MOVIE */
 function stopMovie(){
 clearTimeout(timer);
 timer=null;
 }
 
+/* PLAY MOVIE */
 function playMovie(){
 stopMovie();
+
 if(paused||!opened||index>=scenes.length)return;
 
 scenes[index].scrollIntoView({
@@ -418,9 +611,10 @@ index++;
 timer=setTimeout(playMovie,index===1?7500:6500);
 }
 
-/* RIBBON CLICK: OPEN CURTAINS + START MUSIC */
+/* OPEN RIBBON AND START MUSIC */
 ribbon.addEventListener('click',()=>{
 if(opened)return;
+
 opened=true;
 
 weddingMusic.volume=.65;
@@ -449,7 +643,7 @@ paused=!paused;
 
 if(paused){
 stopMovie();
-pauseButton.textContent='▶ Play Movie';
+pauseButton.textContent='▶️ Play Movie';
 }else{
 pauseButton.textContent='Ⅱ Pause Movie';
 playMovie();
@@ -478,6 +672,21 @@ musicToggle.textContent='♫ Music Off';
 }
 });
 
+/* MUSIC ERROR HANDLING */
+weddingMusic.addEventListener('error',()=>{
+musicToggle.textContent='♫ Music Unavailable';
+});
+
+/* UPDATE MUSIC BUTTON */
+weddingMusic.addEventListener('play',()=>{
+musicToggle.textContent='♫ Music On';
+});
+
+weddingMusic.addEventListener('pause',()=>{
+musicToggle.textContent='♫ Music Off';
+});
+
+/* SCROLL ANIMATION */
 window.addEventListener('scroll',showVisible,{passive:true});
 showVisible();
 
@@ -489,10 +698,13 @@ let diff=Math.max(0,target-Date.now());
 
 const d=Math.floor(diff/86400000);
 diff%=86400000;
+
 const h=Math.floor(diff/3600000);
 diff%=3600000;
+
 const m=Math.floor(diff/60000);
 diff%=60000;
+
 const s=Math.floor(diff/1000);
 
 document.getElementById('days').textContent=d;
@@ -505,11 +717,5 @@ countdown();
 setInterval(countdown,1000);
 </script>
 
-<audio id="weddingMusic" controls loop>
-  <source src="Alfaaz - Instrumental - Hamza Malik x Zain Zohaib - Karaoke - Lyrics - MRKS Studio.mp3" type="audio/mpeg">
-</audio>
-  
 </body>
 </html>
-
-
