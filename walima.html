@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,11 +10,7 @@
 
 <style>
 *{box-sizing:border-box}
-
-html{
-scroll-behavior:smooth;
-scroll-snap-type:y proximity;
-}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
 
 :root{
 --purple:#4B146B;
@@ -39,7 +33,6 @@ button,a{-webkit-tap-highlight-color:transparent}
 button{font:inherit}
 
 /* OPENING CURTAINS */
-
 #intro{
 position:fixed;
 inset:0;
@@ -71,15 +64,8 @@ box-shadow:inset 0 0 35px #10001988;
 transition:transform 2.4s cubic-bezier(.7,0,.2,1);
 }
 
-.curtain.left{
-left:0;
-border-right:2px solid var(--gold);
-}
-
-.curtain.right{
-right:0;
-border-left:2px solid var(--gold);
-}
+.curtain.left{left:0;border-right:2px solid var(--gold)}
+.curtain.right{right:0;border-left:2px solid var(--gold)}
 
 #intro.open .curtain.left{transform:translateX(-105%)}
 #intro.open .curtain.right{transform:translateX(105%)}
@@ -123,7 +109,6 @@ margin-top:12px;
 }
 
 /* GOLDEN RIBBON */
-
 #ribbon{
 position:relative;
 display:block;
@@ -189,7 +174,6 @@ clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);
 }
 
 /* PAGE LAYOUT */
-
 main{opacity:0;transition:opacity 1.2s}
 main.show{opacity:1}
 
@@ -292,7 +276,6 @@ font-size:13px;
 }
 
 /* PURPLE SECTIONS */
-
 .dark{
 color:var(--cream);
 background:radial-gradient(ellipse at center,#4B146B 0%,#210333 65%,#100019 100%);
@@ -313,7 +296,6 @@ font-weight:400;
 }
 
 /* COUNTDOWN */
-
 .countdown{
 display:flex;
 justify-content:center;
@@ -348,7 +330,6 @@ color:#f0d8a0;
 }
 
 /* EVENT CARD */
-
 .event-card{
 max-width:760px;
 padding:40px 24px;
@@ -387,13 +368,9 @@ letter-spacing:1px;
 transition:.3s;
 }
 
-.map:hover{
-background:var(--purple);
-color:white;
-}
+.map:hover{background:var(--purple);color:white}
 
 /* RSVP CARD */
-
 .rsvp-card{
 width:100%;
 max-width:700px;
@@ -446,7 +423,6 @@ background:#c6a15b77;
 .rsvp-list li:last-child::after{display:none}
 
 /* FLYING DOVES */
-
 .dove{
 position:fixed;
 left:-50px;
@@ -468,7 +444,6 @@ animation:fly 20s linear infinite;
 }
 
 /* MUSIC AND MOVIE CONTROLS */
-
 .controls{
 position:fixed;
 right:12px;
@@ -493,9 +468,7 @@ cursor:pointer;
 }
 
 /* MOBILE */
-
 @media(max-width:600px){
-
 html{scroll-snap-type:y proximity}
 
 .scene{
@@ -574,46 +547,41 @@ animation-duration:.01ms!important;
 
 <body>
 
+<!-- ALFAAZ INSTRUMENTAL MUSIC -->
+<audio id="weddingMusic" loop preload="auto">
+<source src="Alfaaz - Instrumental - Hamza Malik x Zain Zohaib - Karaoke - Lyrics - MRKS Studio.mp3" type="audio/mpeg">
+</audio>
+
 <!-- OPENING CURTAINS -->
-
 <div id="intro">
-
 <div class="curtain left"></div>
 <div class="curtain right"></div>
 
 <div class="intro-content">
-
 <div class="intro-title">WALIMA INVITATION</div>
 <div class="intro-divider">✦ ───── ❧ ───── ✦</div>
 
 <button id="ribbon" aria-label="Open wedding invitation">
-
 <span class="tail one"></span>
 <span class="tail two"></span>
 <span class="loop one"></span>
 <span class="loop two"></span>
 <span class="knot"></span>
-
 </button>
 
 <div class="welcome">Welcome to Our Walima</div>
 <div class="hint">CLICK THE RIBBON</div>
-
 </div>
 </div>
 
 <!-- WEBSITE -->
-
 <main id="invitation">
-
 <div class="dove">🕊</div>
 <div class="dove">🕊</div>
 <div class="dove">🕊</div>
 
 <!-- PAGE 1 -->
-
 <section class="scene">
-
 <div class="inner">
 
 <div class="eyebrow">Together with our families</div>
@@ -643,9 +611,7 @@ at the celebration of our Walima.
 </section>
 
 <!-- PAGE 2 COUNTDOWN -->
-
 <section class="scene dark">
-
 <div class="inner">
 
 <div class="eyebrow">The countdown to forever</div>
@@ -686,9 +652,7 @@ at the celebration of our Walima.
 </section>
 
 <!-- PAGE 3 WALIMA -->
-
 <section class="scene">
-
 <div class="inner event-card">
 
 <div class="eyebrow">A New Chapter · Walima</div>
@@ -720,9 +684,7 @@ OPEN IN GOOGLE MAPS ↗
 </section>
 
 <!-- PAGE 4 RSVP -->
-
 <section class="scene">
-
 <div class="inner rsvp-card">
 
 <div class="rsvp-subheading">With warm regards</div>
@@ -736,7 +698,6 @@ OPEN IN GOOGLE MAPS ↗
 <div class="rsvp-subheading">R.S.V.P. By</div>
 
 <ul class="rsvp-list">
-
 <li>Mr. &amp; Mrs. Irfan Ahmed</li>
 <li>Mr. &amp; Mrs. Zeeshan Ahmed</li>
 <li>Mr. &amp; Mrs. Saad Ahmed</li>
@@ -744,16 +705,13 @@ OPEN IN GOOGLE MAPS ↗
 <li>Mr. M. Mahad</li>
 <li>Milhaan Ahmed</li>
 <li>M. Ibrahim</li>
-
 </ul>
 
 </div>
 </section>
 
 <!-- PAGE 5 FINAL -->
-
 <section class="scene dark">
-
 <div class="inner">
 
 <div class="eyebrow">With love and gratitude</div>
@@ -784,26 +742,14 @@ will make our day even more special.
 
 </main>
 
-<!-- ALFAAZ INSTRUMENTAL MUSIC -->
-
-<audio id="weddingMusic" loop preload="auto">
-<source src="alfaaz-instrumental.mp3" type="audio/mpeg">
-</audio>
-
-<!-- BUTTONS -->
-
+<!-- MOVIE AND MUSIC CONTROLS -->
 <div class="controls" id="controls" hidden>
-
-<button id="pause">Ⅱ Pause Movie</button>
-
-<button id="replay">↻ Replay</button>
-
-<button id="musicToggle">♫ Music On</button>
-
+<button id="pause" type="button">Ⅱ Pause Movie</button>
+<button id="replay" type="button">↻ Replay</button>
+<button id="musicToggle" type="button">♫ Music On</button>
 </div>
 
 <script>
-
 const intro = document.getElementById('intro');
 const ribbon = document.getElementById('ribbon');
 const main = document.getElementById('invitation');
@@ -821,49 +767,76 @@ let opened = false;
 let paused = false;
 let index = 0;
 let timer = null;
+let musicWanted = false;
 
 /* SHOW CONTENT */
-
 function showVisible(){
-
 document.querySelectorAll('.inner').forEach(el=>{
-
 if(el.getBoundingClientRect().top < window.innerHeight * 0.9){
-
 el.classList.add('visible');
-
 }
-
 });
-
 }
 
 /* STOP MOVIE */
-
 function stopMovie(){
-
 clearTimeout(timer);
 timer=null;
-
 }
 
+/* STOP MUSIC */
+function stopMusic(){
+if(!weddingMusic.paused){
+weddingMusic.pause();
+}
+}
+
+/* PLAY MUSIC */
+function playMusic(){
+if(!opened || !musicWanted){
+return;
+}
+
+weddingMusic.play().then(()=>{
+musicToggle.textContent='♫ Music On';
+}).catch(()=>{
+musicToggle.textContent='♫ Tap to Play';
+});
+}
+
+/* WHEN WEBSITE GOES TO BACKGROUND */
+document.addEventListener('visibilitychange',()=>{
+if(document.hidden){
+stopMusic();
+}else{
+playMusic();
+}
+});
+
+/* IPHONE SAFARI PAGE RESTORE */
+window.addEventListener('pageshow',()=>{
+if(!document.hidden){
+playMusic();
+}
+});
+
+/* WHEN LEAVING WEBSITE */
+window.addEventListener('pagehide',()=>{
+stopMusic();
+stopMovie();
+});
+
 /* AUTO MOVIE */
-
 function playMovie(){
-
 stopMovie();
 
 if(paused || !opened || index>=scenes.length){
-
 return;
-
 }
 
 scenes[index].scrollIntoView({
-
 behavior:'smooth',
 block:'start'
-
 });
 
 showVisible();
@@ -871,47 +844,24 @@ showVisible();
 index++;
 
 timer=setTimeout(
-
 playMovie,
-
 index===1 ? 7500 : 6500
-
 );
-
 }
 
 /* OPEN INVITATION AND START MUSIC */
-
 ribbon.addEventListener('click',()=>{
-
 if(opened)return;
 
 opened=true;
+musicWanted=true;
 
 intro.classList.add('open');
 
-/*
-IMPORTANT:
-Music play() is called immediately during the ribbon click.
-This helps browsers allow playback.
-*/
-
 weddingMusic.volume=0.65;
-
-weddingMusic.play().then(()=>{
-
-musicToggle.textContent='♫ Music Off';
-
-}).catch((error)=>{
-
-console.log("Music could not start:",error);
-
-musicToggle.textContent='♫ Music On';
-
-});
+playMusic();
 
 setTimeout(()=>{
-
 intro.classList.add('gone');
 
 main.classList.add('show');
@@ -919,106 +869,84 @@ main.classList.add('show');
 controls.hidden=false;
 
 index=0;
-
 showVisible();
 
 setTimeout(playMovie,600);
 
 },2400);
-
 });
 
 /* PAUSE AND RESUME MOVIE */
-
 pauseButton.addEventListener('click',()=>{
-
 paused=!paused;
 
 if(paused){
-
 stopMovie();
-
 pauseButton.textContent='▶ Play Movie';
-
 }else{
-
 pauseButton.textContent='Ⅱ Pause Movie';
 
 const current=scenes.findIndex(scene=>{
-
 const rect=scene.getBoundingClientRect();
 
 return rect.top>=-100 &&
 rect.top<window.innerHeight*0.6;
-
 });
 
 index=current>=0 ? current+1 : index;
 
 playMovie();
-
 }
-
 });
 
 /* MUSIC ON / OFF */
-
 musicToggle.addEventListener('click',()=>{
-
 if(weddingMusic.paused){
-
-weddingMusic.play().then(()=>{
-
+musicWanted=true;
+playMusic();
+}else{
+musicWanted=false;
+stopMusic();
 musicToggle.textContent='♫ Music Off';
-
-}).catch((error)=>{
-
-console.log("Music error:",error);
-
-alert("Please check that alfaaz-instrumental.mp3 is uploaded in the same folder as index.html.");
-
+}
 });
 
-}else{
-
-weddingMusic.pause();
-
+/* MUSIC STATUS */
+weddingMusic.addEventListener('play',()=>{
 musicToggle.textContent='♫ Music On';
+});
 
+weddingMusic.addEventListener('pause',()=>{
+if(musicWanted){
+musicToggle.textContent='♫ Tap to Play';
+}else{
+musicToggle.textContent='♫ Music Off';
 }
+});
 
+weddingMusic.addEventListener('error',()=>{
+musicToggle.textContent='♫ Music Unavailable';
 });
 
 /* REPLAY */
-
 replayButton.addEventListener('click',()=>{
-
 stopMovie();
 
 paused=false;
-
 pauseButton.textContent='Ⅱ Pause Movie';
 
 index=0;
-
 playMovie();
-
 });
 
 /* SCROLL REVEAL */
-
 window.addEventListener('scroll',showVisible,{
-
 passive:true
-
 });
 
 /* COUNTDOWN PAKISTAN TIME */
-
 const target=new Date(
-
 '2026-12-24T18:00:00+05:00'
-
 ).getTime();
 
 function countdown(){
@@ -1049,15 +977,12 @@ String(minutes).padStart(2,'0');
 
 document.getElementById('seconds').textContent=
 String(seconds).padStart(2,'0');
-
 }
 
 countdown();
-
 setInterval(countdown,1000);
 
 showVisible();
-
 </script>
 
 </body>
